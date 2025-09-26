@@ -1,0 +1,22 @@
+{
+  "item.mobiuscore.selector" : "区划选择器",
+  "message.mobiuscore.selector.first": "选择区域第一坐标:",
+  "message.mobiuscore.selector.second": "选择区域第二坐标:",
+  "command.mobiuscore.selector.no_selector": "你必须在主手上手持区划选择器.",
+  "command.mobiuscore.selector.no_player": "命令执行者必须是玩家.",
+  "command.mobiuscore.selector.no_select": "你必须选择两个点作为区划.",
+  "command.mobiuscore.selector.no_area": "指定的区划不存在.",
+  "command.mobiuscore.selector.no_area_state" : "指定的区划状态不存在.",
+  "command.mobiuscore.selector.create_fail": "创建区划失败.",
+  "command.mobiuscore.selector.create_success": "创建区划成功，当前维度:",
+  "command.mobiuscore.selector.area_load.success": "区划状态成功加载.",
+  "command.mobiuscore.selector.area_load.fail": "区划状态加载失败.",
+  "command.mobiuscore.selector.area_save.success": "区划状态成功保存，状态名:",
+  "command.mobiuscore.selector.area_save.fail": "区划状态保存失败.",
+  "command.mobiuscore.selector.read_to.success": "已经读取区划位置到选择器中.",
+  "command.mobiuscore.selector.read_to.fail": "区划读取失败.",
+  "command.mobiuscore.selector.delete_area_success": "成功删除区划.",
+  "command.mobiuscore.selector.delete_area_fail": "删除区划失败.",
+  "command.mobiuscore.selector.delete_area_state_success": "成功删除区划状态.",
+  "command.mobiuscore.selector.delete_area_state_fail": "删除区划状态失败."
+}
