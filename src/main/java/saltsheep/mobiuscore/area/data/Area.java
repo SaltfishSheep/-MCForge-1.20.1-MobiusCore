@@ -2,7 +2,9 @@ package saltsheep.mobiuscore.area.data;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.StringTag;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -127,6 +129,12 @@ public class Area {
                 zMin == first.getZ() && zMax == second.getZ();
     }
 
+    public void clear() {
+        first = second = null;
+        states.clear();
+        tags.clear();
+    }
+
     public CompoundTag write() {
         CompoundTag nbt = new CompoundTag();
         nbt.put("first", NbtUtils.writeBlockPos(first));
@@ -135,6 +143,10 @@ public class Area {
         for (var state : states.entrySet())
             statesTag.put(state.getKey(), state.getValue().write());
         nbt.put("states", statesTag);
+        var tagsTag = new ListTag();
+        for (var tag : tags)
+            tagsTag.add(StringTag.valueOf(tag));
+        nbt.put("tags", tagsTag);
         return nbt;
     }
 
@@ -144,6 +156,9 @@ public class Area {
         var statesTag = nbt.getCompound("states");
         for (var state : statesTag.getAllKeys())
             states.put(state, AreaState.readFromNBT(statesTag.getCompound(state)));
+        var tagsTag = nbt.getList("tags", 8);
+        for (var tag : tagsTag)
+            tags.add(tag.getAsString());
         return this;
     }
 
